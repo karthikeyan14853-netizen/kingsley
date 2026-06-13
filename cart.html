@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Kingsley</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+            <a href="index.html" class="font-bold">Kingsley</a>
+            <a href="index.html" class="text-sm">Continue shopping</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-4">Your Cart</h1>
+        <div id="cart-empty" class="text-gray-600">Loading cart...</div>
+        <div id="cart-list" class="space-y-4"></div>
+
+        <div id="cart-summary" class="mt-6 bg-white p-4 rounded-lg shadow hidden">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-500">Total</p>
+                    <p id="cart-total" class="text-2xl font-bold">₹0</p>
+                </div>
+                <div>
+                    <button id="checkout-btn" class="bg-amber-900 text-white px-4 py-2 rounded-full">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function loadCart() {
+            const stored = localStorage.getItem('kingsy-cart-items');
+            const items = stored ? JSON.parse(stored) : [];
+            const list = document.getElementById('cart-list');
+            const empty = document.getElementById('cart-empty');
+            const summary = document.getElementById('cart-summary');
+            list.innerHTML = '';
+
+            if (!items.length) {
+                empty.innerText = 'Your cart is empty.';
+                summary.classList.add('hidden');
+                return;
+            }
+
+            empty.innerText = '';
+            let total = 0;
+            items.forEach((it, idx) => {
+                const price = parseInt((it.price || '').replace(/[^0-9]/g, '')) || 0;
+                const line = price * (it.qty || 1);
+                total += line;
+
+                const row = document.createElement('div');
+                row.className = 'bg-white p-4 rounded-lg flex items-center gap-4';
+                row.innerHTML = `
+                    <img src="${it.image || ''}" class="w-20 h-20 object-cover rounded-lg" />
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold">${it.title}</h3>
+                                <p class="text-sm text-gray-500">${it.price}</p>
+                            </div>
+                            <div>
+                                <button data-idx="${idx}" class="remove-btn text-red-600">Remove</button>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center gap-3">
+                            <button data-idx="${idx}" class="dec-btn px-3 py-1 bg-gray-100 rounded">-</button>
+                            <span id="qty-${idx}" class="font-bold">${it.qty || 1}</span>
+                            <button data-idx="${idx}" class="inc-btn px-3 py-1 bg-gray-100 rounded">+</button>
+                        </div>
+                    </div>
+                `;
+
+                list.appendChild(row);
+            });
+
+            document.getElementById('cart-total').innerText = '₹' + total;
+            summary.classList.remove('hidden');
+
+            // wire buttons
+            document.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+                items.splice(idx, 1);
+                localStorage.setItem('kingsy-cart-items', JSON.stringify(items));
+                // update count
+                const count = items.reduce((s,i)=>s+(i.qty||0),0);
+                localStorage.setItem('kingsy-cart-count', count);
+                loadCart();
+            }));
+
+            document.querySelectorAll('.inc-btn').forEach(b => b.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+                items[idx].qty = (items[idx].qty || 0) + 1;
+                localStorage.setItem('kingsy-cart-items', JSON.stringify(items));
+                const count = items.reduce((s,i)=>s+(i.qty||0),0);
+                localStorage.setItem('kingsy-cart-count', count);
+                loadCart();
+            }));
+
+            document.querySelectorAll('.dec-btn').forEach(b => b.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+                items[idx].qty = Math.max(1, (items[idx].qty || 1) - 1);
+                localStorage.setItem('kingsy-cart-items', JSON.stringify(items));
+                const count = items.reduce((s,i)=>s+(i.qty||0),0);
+                localStorage.setItem('kingsy-cart-count', count);
+                loadCart();
+            }));
+
+            document.getElementById('checkout-btn').onclick = () => {
+                // For simplicity, redirect to payment.html with first item's info and qty
+                const params = new URLSearchParams();
+                params.set('title', items[0].title);
+                params.set('price', items[0].price);
+                params.set('originalPrice', items[0].originalPrice || '');
+                params.set('discount', items[0].discount || '');
+                params.set('couponPrice', items[0].couponPrice || '');
+                params.set('image', items[0].image || '');
+                params.set('qty', String(items[0].qty || 1));
+                window.location.href = 'payment.html?' + params.toString();
+            };
+        }
+
+        window.onload = loadCart;
+    </script>
+    <!-- Login Modal -->
+    <div id="kingsy-login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+        <div class="bg-white rounded-xl p-6 w-[320px] shadow-lg">
+            <h3 class="text-lg font-bold mb-3">Login / Register</h3>
+            <form onsubmit="submitLoginForm(event)">
+                <input id="kingsy-login-name" placeholder="Your name" class="w-full border px-3 py-2 rounded mb-2" required />
+                <input id="kingsy-login-email" type="email" placeholder="Email (optional)" class="w-full border px-3 py-2 rounded mb-4" />
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-3 py-2 rounded border">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded bg-amber-900 text-white">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openLoginModal() { const m = document.getElementById('kingsy-login-modal'); if (m) m.classList.remove('hidden'); }
+        function closeLoginModal() { const m = document.getElementById('kingsy-login-modal'); if (m) m.classList.add('hidden'); }
+        function submitLoginForm(e) { e.preventDefault(); const name = document.getElementById('kingsy-login-name').value.trim() || 'User'; const email = document.getElementById('kingsy-login-email').value.trim() || ''; const user = { name, email }; localStorage.setItem('kingsy-user', JSON.stringify(user)); if (typeof showToast === 'function') showToast(`Welcome ${name}`); renderAuthState(); closeLoginModal(); }
+        function logoutUser() { localStorage.removeItem('kingsy-user'); renderAuthState(); }
+        function renderAuthState() { const user = JSON.parse(localStorage.getItem('kingsy-user') || 'null'); const els = document.querySelectorAll('.kingsy-login-btn'); els.forEach(el => { if (user) { el.innerHTML = `<i class="fas fa-user mr-1"></i> Hi, ${user.name} <span class="ml-2 text-xs underline cursor-pointer" onclick="logoutUser()">Logout</span>`; } else { el.innerHTML = `<i class="fas fa-user mr-1"></i> Login / Register`; } }); }
+        document.addEventListener('DOMContentLoaded', renderAuthState);
+    </script>
+</body>
+
+</html>

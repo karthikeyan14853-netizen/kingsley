@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statement Party Wear Earrings | Kingsley</title>
+    <!-- Tailwind CSS for modern, responsive layout -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Wishlist heartbeat animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            60% { transform: scale(0.9); }
+            100% { transform: scale(1.1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 0.3s ease-in-out;
+        }
+
+        /* Custom scrollbar styles */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- ========================================== -->
+    <!-- 1. HEADER SECTION (Kingsley Unified)       -->
+    <!-- ========================================== -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <!-- Top Bar: App, Language, Auth, Cart -->
+        <div class="bg-amber-950 text-amber-100 text-xs py-2 px-4 md:px-12 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="#app-link" class="hover:text-white"><i class="fas fa-mobile-alt mr-1"></i> Download App</a>
+                <div class="relative group">
+                    <button class="hover:text-white flex items-center cursor-pointer">
+                        <i class="fas fa-globe mr-1"></i> Language <i class="fas fa-chevron-down ml-1 text-[10px]"></i>
+                    </button>
+                    <div class="absolute left-0 mt-1 hidden group-hover:block bg-white text-gray-800 shadow-lg rounded py-1 w-28 z-50">
+                        <a href="#" class="block px-3 py-1 hover:bg-amber-100">English</a>
+                        <a href="#" class="block px-3 py-1 hover:bg-amber-100">Hindi</a>
+                        <a href="#" class="block px-3 py-1 hover:bg-amber-100">Tamil</a>
+                        <a href="#" class="block px-3 py-1 hover:bg-amber-100">Malayalam</a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6">
+                <!-- Login Dropdown -->
+                <div class="relative group">
+                    <button onclick="openLoginModal()" class="hover:text-white flex items-center font-semibold cursor-pointer kingsy-login-btn">
+                        <i class="fas fa-user mr-1"></i> Login / Register
+                    </button>
+                    <div class="absolute right-0 mt-1 hidden group-hover:block bg-white text-gray-800 shadow-xl rounded-lg p-4 w-64 z-50 border border-gray-100">
+                        <p class="font-bold mb-3 text-sm text-center text-amber-900">Welcome to Kingsley</p>
+                        <button class="w-full bg-blue-600 text-white rounded py-2 px-3 text-xs font-semibold mb-2 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-google mr-2"></i> Continue with Google
+                        </button>
+                        <button class="w-full bg-gray-800 text-white rounded py-2 px-3 text-xs font-semibold mb-2 flex items-center justify-center hover:bg-black">
+                            <i class="fas fa-envelope mr-2"></i> Continue with Email
+                        </button>
+                        <button class="w-full bg-emerald-600 text-white rounded py-2 px-3 text-xs font-semibold flex items-center justify-center hover:bg-emerald-700">
+                            <i class="fas fa-phone mr-2"></i> Use Phone Number
+                        </button>
+                    </div>
+                </div>
+                <!-- Shopping Lists -->
+                <a href="cart.html" class="hover:text-white flex items-center relative">
+                    <i class="fas fa-shopping-cart mr-1"></i> Cart
+                    <span id="cart-counter" class="absolute -top-2 -right-3 bg-red-500 text-white rounded-full text-[10px] px-1">0</span>
+                </a>
+                <a href="orders.html" class="hover:text-white flex items-center"><i class="fas fa-box mr-1"></i> Orders</a>
+            </div>
+        </div>
+
+        <!-- Main Navigation Grid -->
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="Kingsley Logo" class="h-10 w-auto object-contain"
+                        onerror="this.src='https://placehold.co/150x50/78350f/ffffff?text=Kingsley'">
+                </a>
+            </div>
+
+            <!-- Global Search Bar -->
+            <div class="w-full md:w-2/5 relative">
+                <input type="text" placeholder="Search for products, brands and more..."
+                    class="w-full border-2 border-amber-800/30 focus:border-amber-800 rounded-full py-2 pl-4 pr-10 outline-none text-sm transition-all">
+                <button class="absolute right-3 top-2.5 text-amber-800 hover:text-amber-600"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex items-center space-x-6 text-sm font-semibold tracking-wide text-amber-950">
+                <div class="relative group cursor-pointer py-2">
+                    <span class="hover:text-amber-700">Brands <i class="fas fa-chevron-down text-[10px]"></i></span>
+                    <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-xl border rounded-lg py-2 w-44 z-50">
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">GoldAura</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">Royal Gold</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">Silver Shine</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">Silver Edge</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">Platinum Prime</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">Platinum Elite</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-50">PlatinaX</a>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer py-2">
+                    <span class="hover:text-amber-700">Categories <i class="fas fa-chevron-down text-[10px]"></i></span>
+                    <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-xl border rounded-lg py-2 w-44 z-50">
+                        <a href="index.html#necklace" class="block px-4 py-2 hover:bg-amber-50">Necklace</a>
+                        <a href="index.html#ring" class="block px-4 py-2 hover:bg-amber-50">Ring</a>
+                        <a href="index.html#earrings" class="block px-4 py-2 hover:bg-amber-50">Earrings</a>
+                        <a href="index.html#bracelet" class="block px-4 py-2 hover:bg-amber-50">Bracelet</a>
+                        <a href="index.html#pendant" class="block px-4 py-2 hover:bg-amber-50">Pendant</a>
+                        <a href="index.html#chain" class="block px-4 py-2 hover:bg-amber-50">Chain</a>
+                        <a href="index.html#bangle" class="block px-4 py-2 hover:bg-amber-50">Bangle</a>
+                        <a href="index.html#nosepin" class="block px-4 py-2 hover:bg-amber-50">Nose Pin</a>
+                    </div>
+                </div>
+                <a href="index.html#deals" class="text-red-600 font-bold hover:text-red-700 flex items-center">
+                    <i class="fas fa-fire mr-1"></i> Hot Deals
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. BREADCRUMBS SECTION                     -->
+    <!-- ========================================== -->
+    <div class="max-w-7xl mx-auto px-4 md:px-12 py-5 text-xs text-gray-500 font-medium flex items-center space-x-1.5">
+        <a href="index.html" class="hover:text-amber-900 transition-colors">Home</a>
+        <span>&gt;</span>
+        <a href="index.html#earrings" class="hover:text-amber-900 transition-colors">Earrings</a>
+        <span>&gt;</span>
+        <span id="breadcrumb-product" class="text-gray-800 font-semibold">Statement Party Wear Earrings</span>
+    <main class="max-w-7xl mx-auto px-4 md:px-12 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Side: Product Image & Gallery (6 Cols) -->
+            <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                
+                <!-- Vertical Gallery Thumbnails (2 Cols) -->
+                <div class="col-span-2 flex flex-col space-y-3 h-[450px] overflow-y-auto scrollbar-hide">
+                    <button onclick="changeMainImage('https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600', this)" class="thumbnail-btn border-2 border-black rounded-lg overflow-hidden transition-all duration-200 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=150" class="w-full h-full object-cover" alt="Thumbnail 1">
+                    </button>
+                    <button onclick="changeMainImage('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=600', this)" class="thumbnail-btn border-2 border-transparent hover:border-amber-800/50 rounded-lg overflow-hidden transition-all duration-200 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=150" class="w-full h-full object-cover" alt="Thumbnail 2">
+                    </button>
+                    <button onclick="changeMainImage('https://images.unsplash.com/photo-1635767798638-3e25273a8236?q=80&w=600', this)" class="thumbnail-btn border-2 border-transparent hover:border-amber-800/50 rounded-lg overflow-hidden transition-all duration-200 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?q=80&w=150" class="w-full h-full object-cover" alt="Thumbnail 3">
+                    </button>
+                    <button onclick="changeMainImage('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600', this)" class="thumbnail-btn border-2 border-transparent hover:border-amber-800/50 rounded-lg overflow-hidden transition-all duration-200 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=150" class="w-full h-full object-cover" alt="Thumbnail 4">
+                    </button>
+                    <button onclick="changeMainImage('https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600', this)" class="thumbnail-btn border-2 border-transparent hover:border-amber-800/50 rounded-lg overflow-hidden transition-all duration-200 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=150" class="w-full h-full object-cover" alt="Thumbnail 5">
+                    </button>
+                    <button onclick="changeMainImage('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=600', this)" class="thumbnail-btn border-2 border-transparent hover:border-amber-800/50 rounded-lg overflow-hidden transition-all duration-200 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=150" class="w-full h-full object-cover" alt="Thumbnail 6">
+                    </button>
+                </div>
+
+                <!-- Main Focus Image (10 Cols) -->
+                <div class="col-span-10 relative bg-white border border-gray-100 rounded-3xl overflow-hidden aspect-[4/5] shadow-sm flex items-center justify-center">
+                    <img id="main-product-image" src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600" class="w-full h-full object-cover transition-all duration-300" alt="Statement Party Wear Earrings Detail View">
+                    
+                    <!-- Top Right Floating Wishlist and Share Elements -->
+                    <div class="absolute top-4 right-4 flex flex-col space-y-3">
+                        <button onclick="toggleProductWishlist(this)" id="wishlist-btn" class="w-10 h-10 bg-white hover:bg-gray-50 border border-gray-200 rounded-full flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer">
+                            <i class="fa-regular fa-heart text-gray-800 text-lg transition-colors"></i>
+                        </button>
+                        <button onclick="shareProduct()" class="w-10 h-10 bg-white hover:bg-gray-50 border border-gray-200 rounded-full flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer">
+                            <i class="fa-solid fa-share-nodes text-gray-800 text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Details & Purchasing Panel (5 Cols) -->
+            <div class="lg:col-span-5 flex flex-col space-y-6">
+                
+                <!-- Pricing Container -->
+                <div>
+                    <div class="flex items-baseline space-x-3">
+                        <span id="product-price" class="text-3xl font-bold text-gray-900 tracking-tight">₹4,599</span>
+                        <span id="product-original-price" class="text-base text-gray-400 line-through">₹8,999</span>
+                        <span id="product-discount" class="bg-[#eaf7ee] text-[#2e7d32] text-xs font-bold px-2 py-0.5 rounded tracking-wide">49% Off</span>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1.5 font-medium">Local taxes included (where applicable)</p>
+                </div>
+
+                <!-- Title Header -->
+                <div>
+                    <h1 id="product-title" class="text-xl md:text-2xl font-serif font-bold text-gray-900 leading-tight">
+                        Statement Party Wear Earrings, Bold earrings to make a statement at any party.
+                    </h1>
+                </div>
+
+                <!-- Vendor Profile & Ratings Group -->
+                <div class="flex items-center space-x-3 text-sm font-medium">
+                    <!-- Brand Label -->
+                    <span class="text-gray-900 font-bold">Myguitartips</span>
+                    
+                    <!-- Verified Brand Badge -->
+                    <span class="w-4 h-4 rounded-full bg-violet-600 flex items-center justify-center text-white text-[8px]" title="Verified Seller">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    
+                    <!-- Solid Black Stars matching Screenshot exactly -->
+                    <div class="flex space-x-0.5 text-black text-xs">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    
+                    <!-- Review Count Link -->
+                    <a href="#reviews" class="text-gray-500 hover:text-amber-950 underline transition-colors">(32)</a>
+                </div>
+
+                <!-- Stock & Urgency Indicator -->
+                <div class="space-y-2">
+                    <p class="text-sm font-semibold text-red-600">Only 5 Piece Available to buy</p>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full h-1 bg-[#ffeef0] rounded-full overflow-hidden">
+                        <div class="w-[20%] h-full bg-[#e53935] rounded-full"></div>
+                    </div>
+                    
+                    <p class="text-xs font-bold text-gray-950 mt-1">Designs usually don't get restocked, order today</p>
+                </div>
+
+                <!-- Quantity Dropdown Selector -->
+                <div class="flex flex-col space-y-2">
+                    <label class="text-xs font-bold text-gray-400 tracking-wider">SELECT QUANTITY:</label>
+                    <div class="relative w-full max-w-[150px]">
+                        <select id="quantity-select" class="w-full bg-white border border-gray-300 rounded-full py-2.5 px-4 pr-10 text-sm font-bold text-gray-800 outline-none appearance-none cursor-pointer hover:border-gray-400 transition-colors">
+                            <option value="1">Quantity - 1</option>
+                            <option value="2">Quantity - 2</option>
+                            <option value="3">Quantity - 3</option>
+                            <option value="4">Quantity - 4</option>
+                            <option value="5">Quantity - 5</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500 text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purchase CTA Buttons -->
+                <div class="flex flex-col space-y-3 pt-2">
+                    <!-- ADD TO CART -->
+                    <button onclick="addProductToCart()" class="w-full bg-black hover:bg-stone-900 active:scale-[0.98] text-white py-4 px-6 rounded-full font-bold text-xs tracking-wider flex items-center justify-center space-x-2.5 transition-all cursor-pointer shadow hover:shadow-md">
+                        <i class="fa-solid fa-bag-shopping text-sm"></i>
+                        <span>ADD TO CART</span>
+                    </button>
+                    
+                    <!-- BUY IT NOW -->
+                    <button onclick="buyItNow()" class="w-full bg-[#fcc214] hover:bg-[#ebae05] active:scale-[0.98] text-gray-950 py-4 px-6 rounded-full font-bold text-xs tracking-wider flex items-center justify-center space-x-2.5 transition-all cursor-pointer shadow hover:shadow-md">
+                        <i class="fa-solid fa-bolt text-sm"></i>
+                        <span>BUY IT NOW</span>
+                    </button>
+                </div>
+
+                <!-- Accordion Panels (Item Details, Shipping Policies) -->
+                <div class="border-t border-gray-200 mt-6 pt-4 space-y-3">
+                    
+                    <!-- Accordion 1: Item Details -->
+                    <div class="border-b border-gray-100 pb-3">
+                        <button onclick="toggleAccordion('accordion-details', 'icon-details')" class="w-full flex justify-between items-center text-sm font-bold text-gray-900 py-2 text-left cursor-pointer">
+                            <span>Item details</span>
+                            <i id="icon-details" class="fa-solid fa-chevron-down text-xs text-gray-500 transition-transform"></i>
+                        </button>
+                        <div id="accordion-details" class="hidden text-xs text-gray-600 leading-relaxed pt-2 space-y-2">
+                            <p id="product-description">Hand-crafted statement drop earrings featuring teardrop crystal accents nestled inside rows of glittering brilliant-cut simulated diamonds. Designed for special party occasions.</p>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Materials: Plated Brass, simulated turquoise gemstone, premium cubic zirconia diamonds.</li>
+                                <li>Weight: Lightweight design (8g per earring) to ensure long hours of comfortable wear.</li>
+                                <li>Clasp: Secure post push-back closure.</li>
+                                <li>Dimensions: 4.2 cm drop length.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 2: Delivery and return policies -->
+                    <div class="border-b border-gray-100 pb-3">
+                        <button onclick="toggleAccordion('accordion-delivery', 'icon-delivery')" class="w-full flex justify-between items-center text-sm font-bold text-gray-900 py-2 text-left cursor-pointer">
+                            <span>Delivery and return policies</span>
+                            <i id="icon-delivery" class="fa-solid fa-chevron-up text-xs text-gray-500 transition-transform"></i>
+                        </button>
+                        <!-- Expanded by default in the screenshot -->
+                        <div id="accordion-delivery" class="text-xs text-gray-600 space-y-3 pt-2">
+                            <!-- Policy Item 1 -->
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-regular fa-calendar text-gray-800 text-sm mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-gray-900">Order today to get by <span id="delivery-date">Jun 15</span></p>
+                                    <p class="text-gray-500 mt-0.5">Estimated delivery time based on shipping to your region.</p>
+                                </div>
+                            </div>
+                            <!-- Policy Item 2 -->
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-regular fa-file-lines text-gray-800 text-sm mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-gray-900">Returns & exchanges accepted</p>
+                                    <p class="text-gray-500 mt-0.5">We accept returns/exchanges within 10 days of receipt if the security tag remains intact.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 4. COMPREHENSIVE FOOTER SECTION            -->
+    <!-- ========================================== -->
+    <footer class="bg-stone-950 text-gray-400 text-xs pt-12 pb-6 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="border-b border-stone-800 pb-8 mb-8 space-y-4">
+                <div>
+                    <h4 class="text-stone-200 font-bold mb-1.5 text-sm">Buy Foreign Goods from Popular Global Brands Online in India</h4>
+                    <p class="leading-relaxed text-gray-400 text-justify">If you are searching for a portal that lets you buy international products and foreign goods online, while you relax in the comfort of your homes, then <strong>kingsley</strong> is the right place for you. We keep customers’ requirements at the top while providing prompt and satisfying services. Shop famous international branded products online and get them delivered.</p>
+                </div>
+                <div>
+                    <h4 class="text-stone-200 font-bold mb-1.5 text-sm">Stay Updated! Avail Exclusive Online Shopping Offers & Discounts on Imported Products at kingsley</h4>
+                    <p class="leading-relaxed text-gray-400 text-justify">Get hold of authentic luxury brands and imported goods online at reasonable prices from our abroad online shopping store. Take advantage of the unbelievable deals and offers we roll out on special days and a variety of occasions in all our categories. Why Wait? Grab your golden opportunity and save massively on all the purchases you make from India's global shopping platform, today.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-6 mb-8 border-b border-stone-800 pb-8">
+                <div>
+                    <h5 class="text-stone-200 font-bold uppercase mb-3 tracking-wider text-[11px]">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-amber-400">About Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Corporate Enquiries</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Intellectual Property</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Sitemap</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-stone-200 font-bold uppercase mb-3 tracking-wider text-[11px]">kingsley</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-amber-400">kingsley Membership</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Customer Reviews</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Careers</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-stone-200 font-bold uppercase mb-3 tracking-wider text-[11px]">Secure Payment</h5>
+                    <ul class="space-y-2 text-gray-400 mb-3">
+                        <li><span class="block text-gray-400"><i class="fab fa-cc-visa mr-1"></i> Visa Card</span></li>
+                        <li><span class="block text-gray-400"><i class="fas fa-credit-card mr-1"></i> Rupay Pay</span></li>
+                        <li><span class="block text-gray-400"><i class="fab fa-cc-mastercard mr-1"></i> Master Card</span></li>
+                        <li><span class="block text-gray-400"><i class="fas fa-wallet mr-1"></i> Online Payment</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-stone-200 font-bold uppercase mb-3 tracking-wider text-[11px]">Shipping Details</h5>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><span class="font-bold block text-stone-300">Express Shipping</span>
+                            <p class="text-[11px]">3 - 6 Business Days</p>
+                        </li>
+                        <li><span class="font-bold block text-stone-300">Standard Shipping</span>
+                            <p class="text-[11px]">10+ Business Days</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-span-2">
+                    <h5 class="text-stone-200 font-bold uppercase mb-3 tracking-wider text-[11px]">Cities Covered</h5>
+                    <p class="text-gray-400 leading-relaxed mb-2">Mumbai, Delhi, Bangalore, Kolkata, Chennai, Hyderabad, Ahmedabad, Pune.</p>
+                    <a href="#" class="text-amber-400 font-semibold hover:underline">View More Cities ></a>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex flex-col sm:flex-row gap-6 text-center sm:text-left">
+                    <div>
+                        <h5 class="text-stone-200 font-bold uppercase tracking-wider text-[10px] mb-1">24/7 Support Desk</h5>
+                        <p class="text-[11px] mb-1 text-gray-400">We answer instantly in your native language.</p>
+                        <a href="tel:+918610179061" class="text-amber-400 font-bold text-sm hover:underline"><i class="fas fa-phone-alt mr-1"></i> (+91) 8610179061</a>
+                    </div>
+                    <div>
+                        <h5 class="text-stone-200 font-bold uppercase tracking-wider text-[10px] mb-1">WhatsApp Channel</h5>
+                        <p class="text-[11px] mb-1 text-gray-400">Direct instant messaging assistant.</p>
+                        <a href="https://wa.me/918489179061" target="_blank" class="text-emerald-400 font-bold text-sm hover:underline"><i class="fab fa-whatsapp mr-1"></i> (+91) 8489179061</a>
+                    </div>
+                </div>
+                <div id="app-link" class="flex space-x-3">
+                    <a href="#" class="bg-stone-900 border border-stone-800 px-3 py-1.5 rounded flex items-center space-x-2 text-white hover:bg-stone-800">
+                        <i class="fab fa-apple text-lg"></i>
+                        <div class="text-left">
+                            <p class="text-[9px] uppercase text-gray-400">Download on the</p>
+                            <p class="text-[11px] font-bold font-sans">App Store</p>
+                        </div>
+                    </a>
+                    <a href="#" class="bg-stone-900 border border-stone-800 px-3 py-1.5 rounded flex items-center space-x-2 text-white hover:bg-stone-800">
+                        <i class="fab fa-google-play text-lg"></i>
+                        <div class="text-left">
+                            <p class="text-[9px] uppercase text-gray-400">Get it on</p>
+                            <p class="text-[11px] font-bold font-sans">Google Play</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center text-stone-600 text-[10px] mt-8 pt-4 border-t border-stone-900">
+                &copy; 2026 Kingsley Marketplace Hub. Powertracks running verified under custom layout kingsley ecosystems. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 5. INTERACTIVE JAVASCRIPT SUITE            -->
+    <!-- ========================================== -->
+    <script>
+        // Auth helpers (multi-method simulated)
+        function openLoginModal() {
+            const m = document.getElementById('kingsy-login-modal');
+            if (m) { m.classList.remove('hidden'); showLoginPanel('options'); }
+        }
+
+        function closeLoginModal() { const m = document.getElementById('kingsy-login-modal'); if (m) m.classList.add('hidden'); }
+
+        function showLoginPanel(name) {
+            ['options','google','email','phone','otp'].forEach(id => {
+                const el = document.getElementById('kingsy-panel-' + id);
+                if (el) el.classList.add('hidden');
+            });
+            const t = document.getElementById('kingsy-panel-' + name);
+            if (t) t.classList.remove('hidden');
+        }
+
+        function loginWithGoogle() {
+            const name = document.getElementById('kingsy-google-name').value.trim() || 'Google User';
+            const email = document.getElementById('kingsy-google-email').value.trim() || 'user@google.com';
+            const user = { name, email, provider: 'google' };
+            localStorage.setItem('kingsy-user', JSON.stringify(user));
+            if (typeof showToast === 'function') showToast(`Signed in as ${name}`);
+            renderAuthState(); closeLoginModal();
+        }
+
+        function loginWithEmail() {
+            const email = document.getElementById('kingsy-email-email').value.trim();
+            if (!email) { alert('Enter email'); return; }
+            const name = email.split('@')[0];
+            const user = { name, email, provider: 'email' };
+            localStorage.setItem('kingsy-user', JSON.stringify(user));
+            if (typeof showToast === 'function') showToast(`Signed in as ${name}`);
+            renderAuthState(); closeLoginModal();
+        }
+
+        function sendPhoneOtp() {
+            const phone = document.getElementById('kingsy-phone-number').value.trim();
+            if (!phone) { alert('Enter phone'); return; }
+            const otp = String(Math.floor(100000 + Math.random() * 900000));
+            sessionStorage.setItem('kingsy-otp', otp);
+            sessionStorage.setItem('kingsy-otp-phone', phone);
+            if (typeof showToast === 'function') showToast(`Demo OTP: ${otp}`);
+            document.getElementById('kingsy-otp-code').value = '';
+            showLoginPanel('otp');
+        }
+
+        function verifyPhoneOtp() {
+            const entered = document.getElementById('kingsy-otp-code').value.trim();
+            const otp = sessionStorage.getItem('kingsy-otp');
+            const phone = sessionStorage.getItem('kingsy-otp-phone') || '';
+            if (entered === otp && otp) {
+                const user = { name: phone, phone, provider: 'phone' };
+                localStorage.setItem('kingsy-user', JSON.stringify(user));
+                sessionStorage.removeItem('kingsy-otp'); sessionStorage.removeItem('kingsy-otp-phone');
+                if (typeof showToast === 'function') showToast('Phone verified');
+                renderAuthState(); closeLoginModal();
+            } else { alert('Invalid OTP'); }
+        }
+
+        function logoutUser() { localStorage.removeItem('kingsy-user'); renderAuthState(); }
+
+        function renderAuthState() {
+            const user = JSON.parse(localStorage.getItem('kingsy-user') || 'null');
+            const els = document.querySelectorAll('.kingsy-login-btn');
+            els.forEach(el => {
+                if (user) el.innerHTML = `<i class="fas fa-user mr-1"></i> Hi, ${user.name} <span class="ml-2 text-xs underline cursor-pointer" onclick="logoutUser()">Logout</span>`;
+                else el.innerHTML = `<i class="fas fa-user mr-1"></i> Login / Register`;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAuthState);
+
+        // Set cart count from LocalStorage or default to 0
+        let cartCount = parseInt(localStorage.getItem('kingsy-cart-count')) || 0;
+        const cartCounter = document.getElementById('cart-counter');
+        if (cartCounter) {
+            cartCounter.innerText = cartCount;
+        }
+
+        const defaultProduct = {
+            title: 'Statement Party Wear Earrings',
+            price: '₹4,599',
+            originalPrice: '₹8,999',
+            discount: '49% Off',
+            couponPrice: '₹4,139',
+            image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600',
+            description: 'Hand-crafted statement drop earrings featuring teardrop crystal accents nestled inside rows of glittering brilliant-cut simulated diamonds. Designed for special party occasions.'
+        };
+        let currentProduct = { ...defaultProduct };
+
+        function parseProductFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                title: params.get('title') || defaultProduct.title,
+                price: params.get('price') || defaultProduct.price,
+                originalPrice: params.get('originalPrice') || defaultProduct.originalPrice,
+                discount: params.get('discount') || defaultProduct.discount,
+                couponPrice: params.get('couponPrice') || defaultProduct.couponPrice,
+                image: params.get('image') || defaultProduct.image,
+                description: defaultProduct.description
+            };
+        }
+
+        function renderProductDetails() {
+            currentProduct = parseProductFromUrl();
+            document.title = `${currentProduct.title} | Kingsley`;
+
+            const titleElem = document.getElementById('product-title');
+            const priceElem = document.getElementById('product-price');
+            const originalPriceElem = document.getElementById('product-original-price');
+            const discountElem = document.getElementById('product-discount');
+            const couponPriceElem = document.getElementById('product-coupon-price');
+            const breadcrumbElem = document.getElementById('breadcrumb-product');
+            const descriptionElem = document.getElementById('product-description');
+            const mainImg = document.getElementById('main-product-image');
+
+            if (titleElem) titleElem.innerText = currentProduct.title;
+            if (priceElem) priceElem.innerText = currentProduct.price;
+            if (originalPriceElem) originalPriceElem.innerText = currentProduct.originalPrice;
+            if (discountElem) discountElem.innerText = currentProduct.discount;
+            if (couponPriceElem) couponPriceElem.innerText = currentProduct.couponPrice;
+            if (breadcrumbElem) breadcrumbElem.innerText = currentProduct.title;
+            if (descriptionElem) descriptionElem.innerText = currentProduct.description;
+            if (mainImg) mainImg.src = currentProduct.image;
+        }
+
+        // Set estimated delivery date dynamically (3 days from now)
+        function setDeliveryDate() {
+            const dateElem = document.getElementById('delivery-date');
+            if (dateElem) {
+                const options = { month: 'short', day: 'numeric' };
+                const futureDate = new Date();
+                futureDate.setDate(futureDate.getDate() + 3);
+                // format date e.g., "Jun 15"
+                dateElem.innerText = futureDate.toLocaleDateString('en-US', options);
+            }
+        }
+
+        // Toggle Accordion display
+        function toggleAccordion(id, iconId) {
+            const panel = document.getElementById(id);
+            const icon = document.getElementById(iconId);
+            
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                panel.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Image Gallery Selector
+        function changeMainImage(imgUrl, buttonElem) {
+            // Update main image
+            const mainImg = document.getElementById('main-product-image');
+            mainImg.classList.add('opacity-40');
+            setTimeout(() => {
+                mainImg.src = imgUrl;
+                mainImg.classList.remove('opacity-40');
+            }, 150);
+
+            // Toggle active borders on vertical thumbnails
+            const buttons = document.querySelectorAll('.thumbnail-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-black');
+                btn.classList.add('border-transparent');
+            });
+            buttonElem.classList.remove('border-transparent');
+            buttonElem.classList.add('border-black');
+        }
+
+        // Toggle Wishlist Heart Icon & Heartbeat animation
+        function toggleProductWishlist(btnElem) {
+            const icon = btnElem.querySelector('i');
+            const isWishlisted = icon.classList.contains('fa-solid');
+            
+            if (isWishlisted) {
+                // Remove from wishlist
+                icon.className = 'fa-regular fa-heart text-gray-800 text-lg transition-colors';
+                showToast("Removed from wishlist!");
+            } else {
+                // Add to wishlist
+                icon.className = 'fa-solid fa-heart text-red-500 text-lg animate-heartbeat';
+                showToast("Added to wishlist!");
+            }
+        }
+
+        // Share product link
+        function shareProduct() {
+            const dummyUrl = window.location.href;
+            navigator.clipboard.writeText(dummyUrl).then(() => {
+                showToast("Product URL copied to clipboard!");
+            }).catch(() => {
+                showToast("Unable to copy link.");
+            });
+        }
+
+        // Add Product to Cart with count updates
+        function addProductToCart() {
+            const qtySelect = document.getElementById('quantity-select');
+            const qty = parseInt(qtySelect.value) || 1;
+
+            const product = {
+                title: currentProduct.title,
+                price: currentProduct.price,
+                originalPrice: currentProduct.originalPrice,
+                discount: currentProduct.discount,
+                couponPrice: currentProduct.couponPrice,
+                image: currentProduct.image
+            };
+
+            const stored = localStorage.getItem('kingsy-cart-items');
+            let items = stored ? JSON.parse(stored) : [];
+            const idx = items.findIndex(i => i.title === product.title);
+            if (idx > -1) {
+                items[idx].qty = (items[idx].qty || 0) + qty;
+            } else {
+                items.push({ ...product, qty });
+            }
+            localStorage.setItem('kingsy-cart-items', JSON.stringify(items));
+
+            cartCount = items.reduce((s, it) => s + (it.qty || 0), 0);
+            localStorage.setItem('kingsy-cart-count', cartCount);
+            if (cartCounter) {
+                cartCounter.innerText = cartCount;
+            }
+            showToast(`${qty} x ${product.title} added to cart!`);
+        }
+
+        // Buy It Now direct flow simulation
+        function buyItNow() {
+            const qtySelect = document.getElementById('quantity-select');
+            const qty = parseInt(qtySelect.value) || 1;
+            const params = new URLSearchParams({
+                title: currentProduct.title,
+                price: currentProduct.price,
+                originalPrice: currentProduct.originalPrice,
+                discount: currentProduct.discount,
+                couponPrice: currentProduct.couponPrice,
+                image: currentProduct.image,
+                qty: String(qty)
+            });
+            window.location.href = 'payment.html?' + params.toString();
+        }
+
+        // Toast alert system
+        function showToast(message) {
+            // Remove any existing toast first
+            const existing = document.getElementById('kingsy-toast');
+            if (existing) existing.remove();
+
+            let toast = document.createElement('div');
+            toast.id = 'kingsy-toast';
+            toast.className = 'fixed bottom-5 left-5 bg-stone-900 text-white px-5 py-3 rounded-xl shadow-2xl z-[100] transition-all duration-300 transform translate-y-10 opacity-0 flex items-center space-x-2 border border-amber-800/30';
+            toast.innerHTML = `<i class="fas fa-check-circle text-amber-500 text-lg"></i> <span class="text-sm font-medium">${message}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 100);
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Run on page load
+        window.onload = () => {
+            setDeliveryDate();
+            renderProductDetails();
+        };
+    </script>
+    <!-- Login Modal (multi-method simulated) -->
+    <div id="kingsy-login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+        <div class="bg-white rounded-xl p-6 w-[360px] shadow-lg">
+            <h3 class="text-lg font-bold mb-3">Login / Register</h3>
+
+            <div id="kingsy-panel-options">
+                <div class="space-y-3">
+                    <button onclick="showLoginPanel('google')" class="w-full px-4 py-2 rounded bg-blue-600 text-white">Continue with Google</button>
+                    <button onclick="showLoginPanel('email')" class="w-full px-4 py-2 rounded bg-stone-100">Continue with Email</button>
+                    <button onclick="showLoginPanel('phone')" class="w-full px-4 py-2 rounded bg-stone-100">Continue with Phone</button>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button onclick="closeLoginModal()" class="px-3 py-2 rounded border">Cancel</button>
+                </div>
+            </div>
+
+            <div id="kingsy-panel-google" class="hidden">
+                <label class="text-sm">Name</label>
+                <input id="kingsy-google-name" class="w-full border px-3 py-2 rounded mb-2" placeholder="Your name" />
+                <label class="text-sm">Email</label>
+                <input id="kingsy-google-email" class="w-full border px-3 py-2 rounded mb-4" placeholder="you@gmail.com" />
+                <div class="flex justify-between">
+                    <button onclick="showLoginPanel('options')" class="px-3 py-2 rounded border">Back</button>
+                    <button onclick="loginWithGoogle()" class="px-4 py-2 rounded bg-blue-600 text-white">Sign in with Google</button>
+                </div>
+            </div>
+
+            <div id="kingsy-panel-email" class="hidden">
+                <label class="text-sm">Email</label>
+                <input id="kingsy-email-email" class="w-full border px-3 py-2 rounded mb-2" placeholder="you@example.com" />
+                <label class="text-sm">Password</label>
+                <input id="kingsy-email-pass" type="password" class="w-full border px-3 py-2 rounded mb-4" placeholder="password" />
+                <div class="flex justify-between">
+                    <button onclick="showLoginPanel('options')" class="px-3 py-2 rounded border">Back</button>
+                    <button onclick="loginWithEmail()" class="px-4 py-2 rounded bg-amber-900 text-white">Sign in</button>
+                </div>
+            </div>
+
+            <div id="kingsy-panel-phone" class="hidden">
+                <label class="text-sm">Mobile Number</label>
+                <input id="kingsy-phone-number" class="w-full border px-3 py-2 rounded mb-4" placeholder="+91xxxxxxxxxx" />
+                <div class="flex justify-between">
+                    <button onclick="showLoginPanel('options')" class="px-3 py-2 rounded border">Back</button>
+                    <button onclick="sendPhoneOtp()" class="px-4 py-2 rounded bg-amber-900 text-white">Send OTP</button>
+                </div>
+            </div>
+
+            <div id="kingsy-panel-otp" class="hidden">
+                <label class="text-sm">Enter OTP</label>
+                <input id="kingsy-otp-code" class="w-full border px-3 py-2 rounded mb-4" placeholder="6-digit code" />
+                <div class="flex justify-between">
+                    <button onclick="showLoginPanel('options')" class="px-3 py-2 rounded border">Back</button>
+                    <button onclick="verifyPhoneOtp()" class="px-4 py-2 rounded bg-amber-900 text-white">Verify</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

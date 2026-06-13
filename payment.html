@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Kingsley</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="bg-amber-950 text-amber-100 text-xs py-2 px-4 md:px-12 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="hover:text-white flex items-center"><i class="fas fa-arrow-left mr-2"></i>Back to shop</a>
+            </div>
+            <div class="text-xs uppercase tracking-[0.25em]">Kingsley Payment</div>
+            <div></div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 md:px-8 py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <section class="lg:col-span-2 bg-white shadow-lg rounded-3xl p-6">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-serif font-bold text-gray-900">Confirm your payment</h1>
+                    <p class="text-sm text-gray-500 mt-1">Review your order and complete secure payment.</p>
+                </div>
+
+                <div class="border border-gray-200 rounded-3xl p-5 space-y-5">
+                    <div class="flex items-center gap-4">
+                        <img id="payment-product-image" src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600" alt="Product" class="w-24 h-24 rounded-3xl object-cover border border-gray-200">
+                        <div>
+                            <h2 id="payment-product-title" class="font-bold text-lg text-gray-900">Statement Party Wear Earrings</h2>
+                            <p id="payment-product-summary" class="text-sm text-gray-500 mt-1">1 piece</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-sm text-gray-600">
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+                            <p class="text-xs uppercase tracking-[0.25em] text-gray-400 mb-2">Unit Price</p>
+                            <p id="payment-unit-price" class="font-bold text-gray-900">₹4,599</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+                            <p class="text-xs uppercase tracking-[0.25em] text-gray-400 mb-2">Quantity</p>
+                            <p id="payment-quantity" class="font-bold text-gray-900">1</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-sm text-amber-900">
+                        <p class="font-semibold">Offer applied</p>
+                        <p id="payment-discount" class="mt-1">49% Off</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-sm text-gray-600">
+                        <div class="bg-white p-4 rounded-2xl border border-gray-200">
+                            <p class="text-xs uppercase tracking-[0.25em] text-gray-400 mb-2">Subtotal</p>
+                            <p id="payment-subtotal" class="font-semibold text-gray-900">₹4,599</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-gray-200">
+                            <p class="text-xs uppercase tracking-[0.25em] text-gray-400 mb-2">Total</p>
+                            <p id="payment-total" class="font-semibold text-gray-900">₹4,599</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-white shadow rounded-3xl p-6 border border-gray-200">
+                    <h3 class="font-bold text-gray-900 mb-4">Payment method</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-3xl cursor-pointer bg-white hover:border-amber-400">
+                            <input type="radio" name="payment-method" value="card" checked class="accent-amber-700" />
+                            <div>
+                                <p class="font-semibold text-gray-900">Credit / Debit Card</p>
+                                <p class="text-xs text-gray-500">Visa, MasterCard, RuPay, Amex</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-3xl cursor-pointer bg-white hover:border-amber-400">
+                            <input type="radio" name="payment-method" value="upi" class="accent-amber-700" />
+                            <div>
+                                <p class="font-semibold text-gray-900">UPI</p>
+                                <p class="text-xs text-gray-500">PhonePe, Google Pay, Paytm</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-3xl cursor-pointer bg-white hover:border-amber-400">
+                            <input type="radio" name="payment-method" value="wallet" class="accent-amber-700" />
+                            <div>
+                                <p class="font-semibold text-gray-900">Wallet</p>
+                                <p class="text-xs text-gray-500">Paytm, Amazon Pay, Mobikwik</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="bg-white rounded-3xl shadow-lg p-6 border border-gray-200">
+                <div class="mb-6">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gray-400">Order summary</p>
+                    <h2 class="text-2xl font-bold text-gray-900 mt-2">₹<span id="payment-final-price">4,599</span></h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between text-sm text-gray-500">
+                        <span>Item total</span>
+                        <span id="payment-line-total">₹4,599</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm text-gray-500">
+                        <span>Discount</span>
+                        <span id="payment-line-discount">₹0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm text-gray-500">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                </div>
+
+                <button onclick="completePayment()" class="mt-8 w-full bg-amber-900 text-white py-4 rounded-full text-sm font-bold uppercase tracking-[0.15em] hover:bg-amber-800 transition-all shadow-lg">Pay Now</button>
+                <p class="text-xs text-gray-500 mt-4 text-center">Your payment is secure and encrypted.</p>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        function parsePaymentParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                title: params.get('title') || 'Statement Party Wear Earrings',
+                price: params.get('price') || '₹4,599',
+                originalPrice: params.get('originalPrice') || '₹8,999',
+                discount: params.get('discount') || '49% Off',
+                couponPrice: params.get('couponPrice') || '₹4,139',
+                image: params.get('image') || 'https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600',
+                qty: parseInt(params.get('qty'), 10) || 1
+            };
+        }
+
+        function formatCurrency(value) {
+            return value.replace(/[^0-9]/g, '');
+        }
+
+        function renderPaymentDetails() {
+            const data = parsePaymentParams();
+            const priceValue = parseInt(formatCurrency(data.price), 10) || 0;
+            const subtotal = priceValue * data.qty;
+            const discount = 0;
+            const total = subtotal - discount;
+
+            document.getElementById('payment-product-title').innerText = data.title;
+            document.getElementById('payment-product-image').src = data.image;
+            document.getElementById('payment-product-summary').innerText = `${data.qty} piece${data.qty > 1 ? 's' : ''}`;
+            document.getElementById('payment-unit-price').innerText = data.price;
+            document.getElementById('payment-quantity').innerText = data.qty;
+            document.getElementById('payment-discount').innerText = data.discount;
+            document.getElementById('payment-subtotal').innerText = `₹${subtotal}`;
+            document.getElementById('payment-total').innerText = `₹${total}`;
+            document.getElementById('payment-line-total').innerText = `₹${subtotal}`;
+            document.getElementById('payment-line-discount').innerText = `₹${discount}`;
+            document.getElementById('payment-final-price').innerText = total;
+        }
+
+        function completePayment() {
+            // Gather payment item details
+            const data = parsePaymentParams();
+            const priceValue = parseInt(formatCurrency(data.price), 10) || 0;
+            const total = priceValue * data.qty;
+
+            // Build order object
+            const order = {
+                id: 'ORD' + Date.now(),
+                items: [
+                    {
+                        title: data.title,
+                        price: data.price,
+                        qty: data.qty,
+                        image: data.image
+                    }
+                ],
+                total: total,
+                date: new Date().toISOString()
+            };
+
+            // Save to localStorage orders list
+            const existing = localStorage.getItem('kingsy-orders');
+            const orders = existing ? JSON.parse(existing) : [];
+            orders.unshift(order);
+            localStorage.setItem('kingsy-orders', JSON.stringify(orders));
+
+            // Clear cart
+            localStorage.removeItem('kingsy-cart-items');
+            localStorage.setItem('kingsy-cart-count', 0);
+
+            alert('Payment successful! Thank you for your purchase.');
+            window.location.href = 'orders.html';
+        }
+
+        window.onload = () => {
+            renderPaymentDetails();
+        };
+    </script>
+    <!-- Login Modal -->
+    <div id="kingsy-login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+        <div class="bg-white rounded-xl p-6 w-[320px] shadow-lg">
+            <h3 class="text-lg font-bold mb-3">Login / Register</h3>
+            <form onsubmit="submitLoginForm(event)">
+                <input id="kingsy-login-name" placeholder="Your name" class="w-full border px-3 py-2 rounded mb-2" required />
+                <input id="kingsy-login-email" type="email" placeholder="Email (optional)" class="w-full border px-3 py-2 rounded mb-4" />
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-3 py-2 rounded border">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded bg-amber-900 text-white">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auth helpers for payment page
+        function openLoginModal() { const m = document.getElementById('kingsy-login-modal'); if (m) m.classList.remove('hidden'); }
+        function closeLoginModal() { const m = document.getElementById('kingsy-login-modal'); if (m) m.classList.add('hidden'); }
+        function submitLoginForm(e) { e.preventDefault(); const name = document.getElementById('kingsy-login-name').value.trim() || 'User'; const email = document.getElementById('kingsy-login-email').value.trim() || ''; const user = { name, email }; localStorage.setItem('kingsy-user', JSON.stringify(user)); if (typeof showToast === 'function') showToast(`Welcome ${name}`); renderAuthState(); closeLoginModal(); }
+        function logoutUser() { localStorage.removeItem('kingsy-user'); renderAuthState(); }
+        function renderAuthState() { const user = JSON.parse(localStorage.getItem('kingsy-user') || 'null'); const els = document.querySelectorAll('.kingsy-login-btn'); els.forEach(el => { if (user) { el.innerHTML = `<i class="fas fa-user mr-1"></i> Hi, ${user.name} <span class="ml-2 text-xs underline cursor-pointer" onclick="logoutUser()">Logout</span>`; } else { el.innerHTML = `<i class="fas fa-user mr-1"></i> Login / Register`; } }); }
+        document.addEventListener('DOMContentLoaded', renderAuthState);
+    </script>
+</body>
+
+</html>
